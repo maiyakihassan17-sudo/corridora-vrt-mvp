@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Corridora — Restrained Executive Dark (iOS Dark Mode + Uber/Bolt HIG) */
+:root {
+  /* Light Mode (Clean Daylight Companion) */
+  --bg-canvas: #F3F4F6;
+  --bg-card: #FFFFFF;
+  --bg-card-glass: rgba(255, 255, 255, 0.88);
+  --bg-subtle: rgba(10, 15, 26, 0.045);
+  --border-hairline: rgba(10, 15, 26, 0.09);
+  --text-ink: #0A0F1A;
+  --text-muted: #475569;
+  --text-tertiary: #64748B;
+  --cta-bg: #0A0F1A;
+  --cta-fg: #F4F6FA;
+  --accent-cyan: #0284C7;
+  --accent-cyan-tint: rgba(2, 132, 199, 0.08);
+  --accent-cyan-border: rgba(2, 132, 199, 0.28);
+  --accent-teal: #059669;
+  --accent-teal-tint: rgba(5, 150, 105, 0.08);
+  --accent-teal-border: rgba(5, 150, 105, 0.26);
+  --accent-terracotta: #DC2626;
+  --accent-terracotta-tint: rgba(220, 38, 38, 0.08);
+  --accent-terracotta-border: rgba(220, 38, 38, 0.26);
+  --accent-amber: #D97706;
+  --accent-amber-tint: rgba(217, 119, 6, 0.09);
+  --accent-amber-border: rgba(217, 119, 6, 0.28);
+  --qr-bg: #FFFFFF;
+  --qr-fg: #0A0F1A;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Mode (Default — Restrained Matte Charcoal-Navy) */
+  --bg-canvas: #0A0F1A;
+  --bg-card: #131A29;
+  --bg-card-glass: rgba(19, 26, 41, 0.85);
+  --bg-subtle: rgba(255, 255, 255, 0.045);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --text-ink: #F4F6FA;
+  --text-muted: #94A3B8;
+  --text-tertiary: #64748B;
+  --cta-bg: #00E5FF;
+  --cta-fg: #0A0F1A;
+  --accent-cyan: #00E5FF;
+  --accent-cyan-tint: rgba(0, 229, 255, 0.09);
+  --accent-cyan-border: rgba(0, 229, 255, 0.28);
+  --accent-teal: #10B981;
+  --accent-teal-tint: rgba(16, 185, 129, 0.10);
+  --accent-teal-border: rgba(16, 185, 129, 0.28);
+  --accent-terracotta: #EF4444;
+  --accent-terracotta-tint: rgba(239, 68, 68, 0.10);
+  --accent-terracotta-border: rgba(239, 68, 68, 0.28);
+  --accent-amber: #F59E0B;
+  --accent-amber-tint: rgba(245, 158, 11, 0.10);
+  --accent-amber-border: rgba(245, 158, 11, 0.28);
+  --qr-bg: #F4F6FA;
+  --qr-fg: #0A0F1A;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-card: var(--bg-card);
+  --color-card-glass: var(--bg-card-glass);
+  --color-subtle: var(--bg-subtle);
+  --color-hairline: var(--border-hairline);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-tertiary: var(--text-tertiary);
+  --color-cta: var(--cta-bg);
+  --color-cta-fg: var(--cta-fg);
+  --color-cyan-accent: var(--accent-cyan);
+  --color-cyan-tint: var(--accent-cyan-tint);
+  --color-cyan-border: var(--accent-cyan-border);
+  --color-teal: var(--accent-teal);
+  --color-teal-tint: var(--accent-teal-tint);
+  --color-teal-border: var(--accent-teal-border);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-tint: var(--accent-terracotta-tint);
+  --color-terracotta-border: var(--accent-terracotta-border);
+  --color-amber-tone: var(--accent-amber);
+  --color-amber-tint: var(--accent-amber-tint);
+  --color-amber-border: var(--accent-amber-border);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-enter {
+  animation: toast-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-enter {
+  animation: sheet-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-enter,
+  .animate-sheet-enter {
+    animation: none;
+  }
+}
+
+/* Minimal hairline range slider for fuel price */
+input[type="range"].corridora-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--border-hairline);
+  outline: none;
+}
+
+input[type="range"].corridora-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--text-ink);
+  border: 2px solid var(--bg-canvas);
+  cursor: pointer;
+}
+
+input[type="range"].corridora-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--text-ink);
+  border: 2px solid var(--bg-canvas);
+  cursor: pointer;
+}
+
+/* Leaflet map & attribution theme harmonization */
+.leaflet-container {
+  background: var(--bg-canvas) !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+}
+
+.leaflet-control-attribution {
+  background: var(--bg-card-glass) !important;
+  backdrop-filter: blur(12px) !important;
+  color: var(--text-tertiary) !important;
+  border-top-left-radius: 8px !important;
+  border-top: 1px solid var(--border-hairline) !important;
+  border-left: 1px solid var(--border-hairline) !important;
+  font-size: 9px !important;
+  padding: 2px 6px !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+}
+
+.leaflet-control-attribution a:hover {
+  color: var(--text-ink) !important;
+  text-decoration: underline !important;
+}

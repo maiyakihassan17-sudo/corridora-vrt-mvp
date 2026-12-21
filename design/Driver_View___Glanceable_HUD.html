@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver View — Glanceable HUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8d15e5445ebf758===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B132B',
+        'surface-elevated': '#1C2541',
+        'surface-card': '#131A33',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'primary': '#00E5FF',
+        'on-primary': '#001F24',
+        'emerald': '#10B981',
+        'on-emerald': '#002113',
+        'amber': '#F59E0B',
+        'on-amber': '#2A1700',
+        'coral': '#EF4444',
+        'on-coral': '#410004',
+        'outline': '#3E4660',
+        'white': '#FFFFFF',
+        'on-white': '#0B132B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full max-w-md mx-auto bg-surface px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col justify-between gap-gutter-md">
+
+    <!-- Top Role Switcher + Floating iOS Toast -->
+    <header class="flex flex-col items-center gap-gutter-sm">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Role switcher" class="relative inline-grid grid-cols-3 p-gutter-xs rounded-full bg-surface-elevated border border-white/10">
+          <span id="role-indicator" aria-hidden="true" style="transform: translateX(100%);" class="absolute top-1 bottom-1 left-1 w-[calc(33.333%-4px)] rounded-full bg-surface border border-white/10 transition-transform duration-state-change ease-state-change"></span>
+          <button role="tab" id="tab-commuter" aria-selected="false" tabindex="-1" onclick="switchRole(0, &#39;Commuter View available&#39;)" class="relative z-10 px-gutter-md py-gutter-xs rounded-full text-on-surface-muted transition-transform duration-state-change active:scale-[0.98]">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Commuter</span>
+          </button>
+          <button role="tab" id="tab-driver" aria-selected="true" tabindex="0" onclick="switchRole(1, &#39;Driver HUD active&#39;)" class="relative z-10 px-gutter-md py-gutter-xs rounded-full text-on-surface transition-transform duration-state-change active:scale-[0.98]">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Driver</span>
+          </button>
+          <button role="tab" id="tab-dispatch" aria-selected="false" tabindex="-1" onclick="switchRole(2, &#39;Dispatch Control available&#39;)" class="relative z-10 px-gutter-md py-gutter-xs rounded-full text-on-surface-muted transition-transform duration-state-change active:scale-[0.98]">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Dispatch</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating iOS Toast -->
+      <div id="ios-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" hidden class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-elevated border border-white/10 text-on-surface">
+        <span class="material-symbols-outlined text-emerald text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Passenger boarded</span>
+        <button type="button" onclick="hideToast()" aria-label="Dismiss feedback" class="text-on-surface-muted hover:text-on-surface ml-gutter-xs">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Glanceable HUD Stack -->
+    <main class="flex-1 flex flex-col gap-gutter-md">
+      <!-- Active Stop Card (Oversized 1-Second Glanceable Typography) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-surface-elevated border border-white/10 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ACTIVE STOP</span>
+          </div>
+          <span id="hud-capacity-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-emerald/15 text-emerald border border-emerald/30 tabular-nums">
+            <span id="hud-seat-count" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">14 / 18</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight">Blooming Chicken</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Wave 07:30 · Bay 2 · 4 waiting to board</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-white/10">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ARRIVAL</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">02 min</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">BOARDING TIMER</span>
+            <span id="timer-readout" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-amber tabular-nums">60s</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Corridor Stop List: Dimmed Skipped & Upcoming Stops -->
+      <section aria-label="Corridor stops" class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted px-gutter-xs">CORRIDOR SEQUENCE</span>
+
+        <div class="rounded-md bg-surface-card border border-white/5 p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-surface-muted text-title-md">check_circle</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted">Wuse II Hub</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">DEPARTED · 07:18</span>
+        </div>
+
+        <div class="rounded-md bg-surface-card border border-white/5 p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-surface-muted text-title-md">fast_forward</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted">Maitama Gate</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">SKIPPED · 0 PAX</span>
+        </div>
+
+        <div class="rounded-md bg-surface-card border border-white/10 p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber" aria-hidden="true"></span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Gwarinpa Junction</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-amber tabular-nums">NEXT · 08 min</span>
+        </div>
+
+        <div class="rounded-md bg-surface-card border border-white/10 p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Life Camp</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">TERMINAL · 16 min</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Giant Thumb-Friendly Bottom Action Bar -->
+    <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="startTimer()" class="w-full inline-flex items-center justify-center gap-gutter-xs h-12 px-gutter-sm rounded-md bg-surface-elevated text-on-surface border border-white/10 font-label transition-transform duration-state-change ease-state-change active:scale-[0.98]">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-md" class="text-label-md tabular-nums whitespace-nowrap">Start 60s Timer</span>
+      </button>
+
+      <button id="board-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="boardPassenger()" class="w-full inline-flex items-center justify-center gap-gutter-xs h-12 px-gutter-sm rounded-md bg-primary text-on-primary font-label transition-transform duration-state-change ease-state-change active:scale-[0.98]">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person_add</span>
+        <span data-design-text-token="label-md" class="text-label-md whitespace-nowrap">Board Passenger</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    let boarded = 14;
+    let seconds = 60;
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('ios-toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 3000);
+    }
+
+    function hideToast() {
+      document.getElementById('ios-toast').hidden = true;
+    }
+
+    function switchRole(index, msg) {
+      document.getElementById('role-indicator').style.transform = `translateX(${index * 100}%)`;
+      const tabs = ['tab-commuter', 'tab-driver', 'tab-dispatch'];
+      tabs.forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        el.classList.toggle('text-on-surface', i === index);
+        el.classList.toggle('text-on-surface-muted', i !== index);
+      });
+      showToast(msg);
+    }
+
+    function boardPassenger() {
+      if (boarded < 18) {
+        boarded += 1;
+        document.getElementById('hud-seat-count').textContent = boarded === 18 ? '18/18 FULL' : `${boarded} / 18`;
+        if (boarded === 18) {
+          const badge = document.getElementById('hud-capacity-badge');
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-coral/15 text-on-surface border border-coral/50 tabular-nums';
+          showToast('Shuttle 18/18 FULL · Ready to depart');
+        } else {
+          showToast(`Boarded seat ${boarded} / 18`);
+        }
+      } else {
+        showToast('Shuttle at 18/18 capacity');
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      seconds = 60;
+      document.getElementById('timer-readout').textContent = '60s';
+      showToast('60s boarding timer started');
+      timerInterval = setInterval(() => {
+        seconds -= 1;
+        document.getElementById('timer-readout').textContent = `${seconds}s`;
+        if (seconds <= 0) {
+          clearInterval(timerInterval);
+          showToast('Boarding window closed');
+        }
+      }, 1000);
+    }
+  </script>
+
+
+</body></html>
